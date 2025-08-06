@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="author" content="Colin Moen">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+
+<body>
+    <div id="container">
+        <p id="results"></p>
+    </div>
+    <script>
+        let commissionRate = 0;
+        let commission = 0;
+        let subtotal = 0
+        let totalEarnings = 0;
+        let username;
+        let userInput;
+
+        username = prompt("Please enter your user name:");  // Get username to be displayed with earnings
+
+        // Get user input for each sale. Only add to subtotal if it is a number.
+        do {
+            userInput = prompt("Enter the dollar amount for your sales a single sale at a time. Enter Done when you are finished.")
+            if (!isNaN(userInput)) {
+                subtotal += Number(userInput);
+            }
+            else {
+                userInput.toLowerCase() == "done" ? null : alert("Please enter a dollar amount");
+            }
+        } while (userInput.toLowerCase() != "done")
+
+        // Check the range of the subtotal to set commission rate
+        switch (true) {
+            case subtotal.toFixed(2) <= 0:
+                commissionRate = 0;
+                break;
+            case subtotal.toFixed(2) <= 499.99:
+                commissionRate = 0.05;
+                break;
+            case subtotal.toFixed(2) <= 999.99:
+                commissionRate = 0.10;
+                break;
+            case subtotal.toFixed(2) >= 1000.00:
+                commissionRate = 0.15;
+        }
+        // calculate commission and total earnings
+        commission = subtotal * commissionRate;
+        totalEarnings = commission + subtotal;
+        // display results to user
+        document.getElementById("results").innerHTML = `<b>Hello ${username}, Here is your Weekly Commission Report.</b><br><br>Your sales total is <b>$${subtotal.toFixed(2)}</b>, so your commission rate is <b>${(commissionRate * 100).toFixed(2)}%</b><br>
+        Your total commission is <b>$${commission.toFixed(2)}.</b><br>
+        Your total earnings are <b>$${totalEarnings.toFixed(2)}</b>`
+    </script>
+</body>
+
+</html>
